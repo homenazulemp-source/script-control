@@ -126,4 +126,4 @@ io.on("connection", socket => {
 const sessionMiddleware = app._router.stack.find(x=>x.name==="session")?.handle;
 if (sessionMiddleware) io.engine.use(sessionMiddleware);
 
-server.listen(PORT, () => console.log(`Script Control rodando em http://localhost:${PORT}`));
+server.listen(PORT, "0.0.0.0", () => console.log(`Script Control rodando na porta ${PORT}`));
